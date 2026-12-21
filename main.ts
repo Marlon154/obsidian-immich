@@ -2131,12 +2131,12 @@ class ImageSelectorModal extends Modal {
 		// as thumbnails arrive. Immich's dimensions are a hint; the loaded image
 		// is authoritative, which also sidesteps EXIF orientation differences.
 		if (asset.width > 0 && asset.height > 0) {
-			img.style.aspectRatio = asset.width + ' / ' + asset.height;
+			img.setCssProps({'aspect-ratio': asset.width + ' / ' + asset.height});
 		}
 		img.src = this.assetUrl(asset) + '/thumbnail?size=thumbnail&' + mediaAuthQuery(this.creds);
 		img.onload = () => {
 			if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-				img.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+				img.setCssProps({'aspect-ratio': img.naturalWidth + ' / ' + img.naturalHeight});
 			}
 		};
 		img.onerror = () => {
