@@ -2127,17 +2127,20 @@ class ImageSelectorModal extends Modal {
 		tile.setAttribute('aria-label', asset.fileName || 'Immich asset');
 
 		const img = tile.createEl('img', {attr: {loading: 'lazy', decoding: 'async', alt: ''}});
-		// Reserve the correct shape up front so the masonry columns do not jump
-		// as thumbnails arrive. Immich's dimensions are a hint; the loaded image
+		// Reserve the correct shape up front so the rows do not jump as
+		// thumbnails arrive. Immich's dimensions are a hint; the loaded image
 		// is authoritative, which also sidesteps EXIF orientation differences.
-		if (asset.width > 0 && asset.height > 0) {
-			img.setCssProps({'aspect-ratio': asset.width + ' / ' + asset.height});
-		}
+		let ratio = asset.width > 0 && asset.height > 0 ? asset.width / asset.height : 1;
+		tile.setCssProps({'--immich-ratio': String(ratio)});
 		img.src = this.assetUrl(asset) + '/thumbnail?size=thumbnail&' + mediaAuthQuery(this.creds);
 		img.onload = () => {
-			if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-				img.setCssProps({'aspect-ratio': img.naturalWidth + ' / ' + img.naturalHeight});
-			}
+			if (img.naturalWidth === 0 || img.naturalHeight === 0) return;
+			const loaded = img.naturalWidth / img.naturalHeight;
+			// A thumbnail's ratio is off by a rounded pixel; correcting that
+			// could rewrap the rows for no visible gain.
+			if (Math.abs(loaded / ratio - 1) < 0.02) return;
+			ratio = loaded;
+			tile.setCssProps({'--immich-ratio': String(ratio)});
 		};
 		img.onerror = () => {
 			tile.addClass('is-broken');
