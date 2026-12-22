@@ -15,7 +15,7 @@ This is a fork of [obsidian-immich](https://github.com/Talal-A/obsidian-immich) 
 
 ## Features
 
-- Browse your library, or a single album, in a masonry grid that keeps each photo's own aspect ratio.
+- Browse your library, or a single album, in a grid of rows that keeps each photo's own aspect ratio.
 - Filter instantly by filename, place, or date, or by a capture date range; press Enter to run Immich's smart (content-based) search.
 - Select any number of photos or videos and insert them together, in the order you picked them.
 - Insert them as an `immich` code block, as full URLs, or **download a copy into the vault** so notes keep working if the Immich server goes away.
